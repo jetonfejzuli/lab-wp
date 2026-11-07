@@ -19,4 +19,9 @@ public class InMemoryRegistrationRepository implements RegistrationRepository {
     public List<Registration> findAll() {
         return DataHolder.registrations;
     }
+
+    @Override
+    public void deleteByWorkshopTitle(String workshopTitle) {
+        DataHolder.registrations.removeIf(r -> r.getWorkshopTitle().equals(workshopTitle));
+    }
 }

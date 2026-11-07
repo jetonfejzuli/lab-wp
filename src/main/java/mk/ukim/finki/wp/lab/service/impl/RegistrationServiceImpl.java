@@ -8,6 +8,8 @@ import mk.ukim.finki.wp.lab.repository.WorkshopRepository;
 import mk.ukim.finki.wp.lab.service.RegistrationService;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @AllArgsConstructor
 public class RegistrationServiceImpl implements RegistrationService {
@@ -34,5 +36,15 @@ public class RegistrationServiceImpl implements RegistrationService {
 
         return this.registrationRepository.save(
                 new Registration(workshopTitle, participantName, participantEmail, numberOfSeats));
+    }
+
+    @Override
+    public List<Registration> listAll() {
+        return this.registrationRepository.findAll();
+    }
+
+    @Override
+    public void delete(String workShopTitle) {
+        this.registrationRepository.deleteByWorkshopTitle(workShopTitle);
     }
 }

@@ -8,4 +8,6 @@ public interface WorkshopService {
     List<Workshop> listAll();
 
     List<Workshop> search(String text, Double maxPrice);
+
+    void delete(String title);
 }

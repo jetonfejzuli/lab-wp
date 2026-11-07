@@ -8,4 +8,6 @@ public interface RegistrationRepository {
     Registration save(Registration registration);
 
     List<Registration> findAll();
+
+    void deleteByWorkshopTitle(String workshopTitle);
 }

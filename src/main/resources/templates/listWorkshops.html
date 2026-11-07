@@ -51,6 +51,7 @@
         <input type="number" name="maxPrice" min="0" step="0.01">
         <input type="submit" value="Search">
     </form>
+    <a th:href="@{/}">Show all</a>
 
     <form action="/registration" method="POST">
         <h2>Choose a workshop:</h2>
@@ -67,6 +68,7 @@
                            th:disabled="${workshop.capacity == 0}"/>
                     <span th:text="|Title: ${workshop.title}, Category: ${workshop.category}, Price: ${workshop.price} MKD, Free seats: ${workshop.capacity}|"></span>
                 </label>
+                <a th:href="@{'/delete?title=' + ${workshop.title}}">Delete</a>
             </li>
         </ul>
         <h2>Enter your information:</h2>

@@ -23,4 +23,9 @@ public class WorkshopServiceImpl implements WorkshopService {
     public List<Workshop> search(String text, Double maxPrice) {
         return this.workshopRepository.search(text, maxPrice);
     }
+
+    @Override
+    public void delete(String title) {
+        this.workshopRepository.deleteByTitle(title);
+    }
 }
