@@ -14,7 +14,7 @@ import mk.ukim.finki.wp.lab.service.WorkshopService;
 import java.io.IOException;
 import java.util.Optional;
 
-@WebServlet(name = "DeleteWorkshopServlet", urlPatterns = "/delete")
+@WebServlet(name = "DeleteWorkshopServlet", urlPatterns = "/servlet/delete")
 @AllArgsConstructor
 public class DeleteWorkshopServlet extends HttpServlet {
 

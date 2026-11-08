@@ -10,7 +10,13 @@ public interface WorkshopRepository {
 
     Optional<Workshop> findByTitle(String title);
 
+    Optional<Workshop> findById(Long id);
+
+    Workshop save(Workshop workshop);
+
     List<Workshop> search(String text, Double maxPrice);
 
     void deleteByTitle(String title);
+
+    void deleteById(Long id);
 }

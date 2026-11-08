@@ -2,86 +2,92 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Workshop Registration - Choose a Workshop</title>
-    <style type="text/css">
-        body {
-            width: 800px;
-            margin: auto;
-            font-family: Arial, sans-serif;
-        }
-
-        h1 {
-            color: #333;
-        }
-
-        form {
-            margin-top: 20px;
-        }
-
-        .workshop-option {
-            margin: 10px 0;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-        }
-
-        .workshop-option:hover {
-            background-color: #f5f5f5;
-        }
-
-        .error {
-            color: red;
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 </head>
-<body>
-<header>
-    <h1>Welcome to our Workshop Registration App</h1>
-</header>
-<main>
-    <!-- Display the errorMessage here (only if it exists), using the "error" class -->
-    <div th:if="${errorMessage != null}">
-        <p class="error" th:text="${errorMessage}"></p>
+<body class="bg-light">
+<header class="bg-dark text-white py-3">
+    <div class="container">
+        <h1 class="h3 mb-0">Welcome to our Workshop Registration App</h1>
     </div>
-    <form action="/" method="GET">
-        <h2>Search workshops:</h2>
-        <label>Title or category contains:</label>
-        <input type="text" name="text">
-        <label>Max price:</label>
-        <input type="number" name="maxPrice" min="0" step="0.01">
-        <input type="submit" value="Search">
-    </form>
-    <a th:href="@{/}">Show all</a>
+</header>
 
-    <form action="/registration" method="POST">
-        <h2>Choose a workshop:</h2>
-        <!-- Display a radio button for each workshop,
-             the value should be the workshop title
-             and the displayed text should be:
-             Title: <title>, Category: <category>, Price: <price> MKD, Free seats: <capacity>
-             Workshops with 0 free seats are shown, but their radio button is disabled -->
-        <ul>
-            <li class="workshop-option" th:each="workshop : ${workshops}">
-                <label>
-                    <input type="radio" name="workshopTitle"
+<main class="container my-4">
+    <div class="alert alert-danger" th:if="${errorMessage != null}" th:text="${errorMessage}"></div>
+    <form class="card card-body shadow-sm mb-3" th:action="@{/workshops}" method="GET">
+        <h2 class="h5">Search workshops:</h2>
+        <div class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label">Title or category contains:</label>
+                <input type="text" class="form-control" name="text">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Max price:</label>
+                <input type="number" class="form-control" name="maxPrice" min="0" step="0.01">
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Search
+                </button>
+                <a class="btn btn-outline-secondary" th:href="@{/workshops}">Show all</a>
+            </div>
+        </div>
+    </form>
+
+    <a class="btn btn-success mb-3" th:href="@{/workshops/workshop-form}">
+        <i class="bi bi-plus-lg"></i> Add new workshop
+    </a>
+    <form id="deleteForm" method="post"></form>
+    <form class="card card-body shadow-sm" th:action="@{/registration}" method="POST">
+        <h2 class="h5">Choose a workshop:</h2>
+        <ul class="list-group mb-3">
+            <li class="list-group-item d-flex justify-content-between align-items-center"
+                th:each="workshop : ${workshops}">
+                <label class="flex-grow-1">
+                    <input type="radio" class="form-check-input me-2" name="workshopTitle"
                            th:value="${workshop.title}"
                            th:disabled="${workshop.capacity == 0}"/>
-                    <span th:text="|Title: ${workshop.title}, Category: ${workshop.category}, Price: ${workshop.price} MKD, Free seats: ${workshop.capacity}|"></span>
+                    <span th:text="|Title: ${workshop.title}, Category: ${workshop.category}, Price: ${workshop.price} MKD, Free seats: ${workshop.capacity}, Instructor: ${workshop.instructor.name} ${workshop.instructor.surname}|"></span>
                 </label>
-                <a th:href="@{'/delete?title=' + ${workshop.title}}">Delete</a>
+
+                <div class="d-flex gap-1">
+                    <a class="btn btn-sm btn-outline-primary"
+                       th:href="@{'/workshops/workshop-form/' + ${workshop.id}}">
+                        <i class="bi bi-pencil"></i> Edit
+                    </a>
+                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                            form="deleteForm"
+                            th:formaction="@{'/workshops/delete/' + ${workshop.id}}">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                </div>
             </li>
         </ul>
-        <h2>Enter your information:</h2>
-        <label>Your Name:</label>
-        <input type="text" name="participantName" required><br/>
-        <label>Your Email:</label>
-        <input type="email" name="participantEmail" required><br/>
 
-        <h2>Choose number of seats:</h2>
-        <input type="number" name="numSeats" min="1" required><br/>
-        <br/>
-        <input type="submit" value="Register">
+        <h2 class="h5">Enter your information:</h2>
+        <div class="row g-2 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Your Name:</label>
+                <input type="text" class="form-control" name="participantName" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Your Email:</label>
+                <input type="email" class="form-control" name="participantEmail" required>
+            </div>
+        </div>
+
+        <h2 class="h5">Choose number of seats:</h2>
+        <div class="mb-3" style="max-width: 200px;">
+            <input type="number" class="form-control" name="numSeats" min="1" required>
+        </div>
+
+        <div>
+            <button type="submit" class="btn btn-primary">Register</button>
+        </div>
     </form>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.util.List;
 
 
-@WebServlet(name = "workshopServlet", urlPatterns = "")
+@WebServlet(name = "workshopServlet", urlPatterns = "/servlet/workshops")
 @AllArgsConstructor
 public class WorkshopListServlet extends HttpServlet {
     private final WorkshopService workshopService;

@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
-@WebServlet(name = "registrationServlet",urlPatterns = "/registration")
+@WebServlet(name = "registrationServlet",urlPatterns = "/servlet/registration")
 @AllArgsConstructor
 public class RegistrationServlet extends HttpServlet {
     private final RegistrationService registrationService;
@@ -32,8 +32,8 @@ public class RegistrationServlet extends HttpServlet {
         try {
             int numSeats = Integer.parseInt(req.getParameter("numSeats"));
             registration = registrationService.register(workshopTitle, name, email, numSeats);
-        } catch (IllegalArgumentException e) { // NumberFormatException is a subclass
-            resp.sendRedirect("/?errorMessage="
+        } catch (IllegalArgumentException e) {
+            resp.sendRedirect("servlet/workshops?errorMessage="
                     + URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8));
             return;
         }
