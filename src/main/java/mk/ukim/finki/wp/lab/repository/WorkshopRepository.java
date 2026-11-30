@@ -1,22 +1,19 @@
 package mk.ukim.finki.wp.lab.repository;
 
 import mk.ukim.finki.wp.lab.model.Workshop;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
-public interface WorkshopRepository {
-    List<Workshop> findAll();
+@Repository
+public interface WorkshopRepository extends JpaRepository<Workshop,Long> {
 
     Optional<Workshop> findByTitle(String title);
 
-    Optional<Workshop> findById(Long id);
-
-    Workshop save(Workshop workshop);
-
-    List<Workshop> search(String text, Double maxPrice);
+    List<Workshop> findAllByInstructor_Id(Long instructorId);
 
     void deleteByTitle(String title);
 
-    void deleteById(Long id);
 }

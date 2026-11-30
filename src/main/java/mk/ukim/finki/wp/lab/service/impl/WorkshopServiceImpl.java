@@ -1,10 +1,9 @@
 package mk.ukim.finki.wp.lab.service.impl;
 
 import lombok.AllArgsConstructor;
-import mk.ukim.finki.wp.lab.bootstrap.DataHolder;
 import mk.ukim.finki.wp.lab.model.Instructor;
 import mk.ukim.finki.wp.lab.model.Workshop;
-import mk.ukim.finki.wp.lab.repository.InstructorRepository;
+import mk.ukim.finki.wp.lab.repository.RegistrationRepository;
 import mk.ukim.finki.wp.lab.repository.WorkshopRepository;
 import mk.ukim.finki.wp.lab.service.InstructorService;
 import mk.ukim.finki.wp.lab.service.WorkshopService;
@@ -19,6 +18,7 @@ public class WorkshopServiceImpl implements WorkshopService {
 
     private final WorkshopRepository workshopRepository;
     private final InstructorService instructorService;
+    private final RegistrationRepository registrationRepository;
 
     @Override
     public List<Workshop> listAll() {
@@ -27,12 +27,23 @@ public class WorkshopServiceImpl implements WorkshopService {
 
     @Override
     public List<Workshop> search(String text, Double maxPrice) {
-        return this.workshopRepository.search(text, maxPrice);
+        return this.workshopRepository.findAll()
+                .stream()
+                .filter(w -> text == null || text.isBlank()
+                        || w.getTitle().toLowerCase().contains(text.toLowerCase())
+                        || w.getCategory().toLowerCase().contains(text.toLowerCase()))
+                .filter(w -> maxPrice == null || w.getPrice() <= maxPrice)
+                .toList();
     }
 
     @Override
     public Optional<Workshop> findById(Long id) {
         return this.workshopRepository.findById(id);
+    }
+
+    @Override
+    public List<Workshop> findAllByInstructor(Long instructorId) {
+        return this.workshopRepository.findAllByInstructor_Id(instructorId);
     }
 
     @Override
@@ -66,6 +77,7 @@ public class WorkshopServiceImpl implements WorkshopService {
 
     @Override
     public void deleteById(Long id) {
+        this.registrationRepository.deleteByWorkshop_Id(id);
         this.workshopRepository.deleteById(id);
     }
 

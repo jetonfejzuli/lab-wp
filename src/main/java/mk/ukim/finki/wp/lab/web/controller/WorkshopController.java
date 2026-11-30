@@ -22,17 +22,25 @@ public class WorkshopController {
     @GetMapping
     public String getWorkshopsPage(@RequestParam(required = false) String text,
                                    @RequestParam(required = false) Double maxPrice,
+                                   @RequestParam(required = false) Long instructorId,
                                    @RequestParam(required = false) String errorMessage,
                                    Model model) {
-        List<Workshop> workshops = (text != null || maxPrice != null)
-                ? this.workshopService.search(text, maxPrice)
-                : this.workshopService.listAll();
+        List<Workshop> workshops;
+
+        if (instructorId != null) {
+            workshops = this.workshopService.findAllByInstructor(instructorId);
+        } else if (text != null || maxPrice != null) {
+            workshops = this.workshopService.search(text, maxPrice);
+        } else {
+            workshops = this.workshopService.listAll();
+        }
 
         if (errorMessage != null) {
             model.addAttribute("errorMessage", errorMessage);
         }
         model.addAttribute("workshops", workshops);
         model.addAttribute("maxPrice", maxPrice);
+        model.addAttribute("instructors", this.instructorService.findAll());
         return "listWorkshops";
     }
 

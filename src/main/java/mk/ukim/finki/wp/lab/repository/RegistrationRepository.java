@@ -1,13 +1,13 @@
 package mk.ukim.finki.wp.lab.repository;
 
 import mk.ukim.finki.wp.lab.model.Registration;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
+@Repository
+public interface RegistrationRepository extends JpaRepository<Registration,Long> {
 
-public interface RegistrationRepository {
-    Registration save(Registration registration);
+    void deleteByWorkshop_Title(String workshopTitle);
 
-    List<Registration> findAll();
-
-    void deleteByWorkshopTitle(String workshopTitle);
+    void deleteByWorkshop_Id(Long workshopId);
 }

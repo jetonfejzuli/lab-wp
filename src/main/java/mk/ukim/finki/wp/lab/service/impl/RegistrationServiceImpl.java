@@ -1,5 +1,6 @@
 package mk.ukim.finki.wp.lab.service.impl;
 
+import org.springframework.transaction.annotation.Transactional;
 import lombok.AllArgsConstructor;
 import mk.ukim.finki.wp.lab.model.Registration;
 import mk.ukim.finki.wp.lab.model.Workshop;
@@ -18,6 +19,7 @@ public class RegistrationServiceImpl implements RegistrationService {
     private final WorkshopRepository workshopRepository;
 
     @Override
+    @Transactional
     public Registration register(String workshopTitle, String participantName, String participantEmail, int numberOfSeats) {
         if (workshopTitle == null || workshopTitle.isEmpty()
                 || participantName == null || participantName.isEmpty()
@@ -34,8 +36,16 @@ public class RegistrationServiceImpl implements RegistrationService {
 
         workshop.setCapacity(workshop.getCapacity() - numberOfSeats);
 
+        workshopRepository.save(workshop);
+
+        Registration registration = new Registration();
+        registration.setWorkshop(workshop);
+        registration.setParticipantName(participantName);
+        registration.setParticipantEmail(participantEmail);
+        registration.setNumberOfSeats(numberOfSeats);
+
         return this.registrationRepository.save(
-                new Registration(workshopTitle, participantName, participantEmail, numberOfSeats));
+                registration);
     }
 
     @Override
@@ -45,6 +55,6 @@ public class RegistrationServiceImpl implements RegistrationService {
 
     @Override
     public void delete(String workShopTitle) {
-        this.registrationRepository.deleteByWorkshopTitle(workShopTitle);
+        this.registrationRepository.deleteByWorkshop_Title(workShopTitle);
     }
 }
