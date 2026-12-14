@@ -17,9 +17,9 @@ public class DataHolder {
     @PostConstruct
     void init() {
         if (this.instructorRepository.count() == 0) {
-            Instructor instructor1 = new Instructor("John", "Defoe", "johndefoe@mail.com", "Data Science");
-            Instructor instructor2 = new Instructor("Alex", "Baena", "baenaalex@mail.com", "Web Programming");
-            Instructor instructor3 = new Instructor("Diego", "Maradona", "diegomaradona10@mail.com", "Cybersecurity");
+            Instructor instructor1 = new Instructor("John", "Defoe", "john.defoe", "johndefoe@mail.com", "Data Science");
+            Instructor instructor2 = new Instructor("Alex", "Baena", "alex.baena", "baenaalex@mail.com", "Web Programming");
+            Instructor instructor3 = new Instructor("Diego", "Maradona", "diego.maradona", "diegomaradona10@mail.com", "Cybersecurity");
             this.instructorRepository.save(instructor1);
             this.instructorRepository.save(instructor2);
             this.instructorRepository.save(instructor3);

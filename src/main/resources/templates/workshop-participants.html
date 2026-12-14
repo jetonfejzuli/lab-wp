@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Workshop Participants</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Workshop Participants</h1>
+        <a th:href="@{/my-workshops}" class="btn btn-outline-secondary">
+            Back to My Workshops
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Number of seats</th>
+                        <th>Username</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="participant : ${participants}">
+                        <td th:text="${participant.participantName}"></td>
+                        <td th:text="${participant.participantEmail}"></td>
+                        <td th:text="${participant.numberOfSeats}"></td>
+                        <td th:text="${participant.username}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(participants)}">
+                        <td colspan="4" class="text-center text-muted py-4">
+                            No participants have registered for this workshop yet.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

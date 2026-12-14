@@ -9,4 +9,6 @@ public interface InstructorService {
     List<Instructor> findAll();
 
     Optional<Instructor> findById(Long id);
+
+    Optional<Instructor> findByUsername(String name);
 }

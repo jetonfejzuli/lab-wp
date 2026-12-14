@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -73,7 +73,7 @@
                             </div>
                         </div>
 
-                        <div class="mb-4">
+                        <div sec:authorize="hasRole('ADMIN')" class="mb-4">
                             <label for="instructorId" class="form-label">Instructor</label>
                             <select class="form-select" id="instructorId" name="instructorId" required>
                                 <option th:each="instructor : ${instructors}"
@@ -83,6 +83,13 @@
                                                        and workshop.instructor.id == instructor.id}">
                                 </option>
                             </select>
+                        </div>
+
+                        <div sec:authorize="hasRole('INSTRUCTOR')" class="mb-4">
+                            <label class="form-label">Instructor</label>
+                            <p class="form-control-plaintext"
+                               th:text="${currentInstructor.name + ' ' + currentInstructor.surname}">
+                            </p>
                         </div>
 
                         <div class="d-flex gap-2">

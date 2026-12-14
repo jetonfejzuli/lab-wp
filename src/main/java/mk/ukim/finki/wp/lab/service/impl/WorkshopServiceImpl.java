@@ -76,6 +76,22 @@ public class WorkshopServiceImpl implements WorkshopService {
     }
 
     @Override
+    public boolean canEdit(Long workshopId, String username, boolean isAdmin) {
+        if (isAdmin) {
+            return true;
+        }
+
+        Workshop workshop = findById(workshopId).orElseThrow(() -> new IllegalArgumentException("Workshop not found"));
+
+        return workshop.getInstructor().getUsername().equals(username);
+    }
+
+    @Override
+    public List<Workshop> findAllByInstructorUsername(String username) {
+        return this.workshopRepository.findAllByInstructor_Username(username);
+    }
+
+    @Override
     public void deleteById(Long id) {
         this.registrationRepository.deleteByWorkshop_Id(id);
         this.workshopRepository.deleteById(id);

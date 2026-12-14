@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Workshops</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Workshops</h2>
+
+        <a th:href="@{/workshops/workshop-form}"
+           class="btn btn-success">
+            + New Workshop
+        </a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(workshops)}" class="alert alert-info">
+        You haven't created any workshops yet.
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4"
+             th:each="workshop : ${workshops}">
+
+            <div class="card h-100">
+                <div class="card-body">
+
+                    <h5 class="card-title"
+                        th:text="${workshop.title}"></h5>
+
+                    <p class="card-text">
+                        Category:
+                        <span th:text="${workshop.category}"></span>
+                    </p>
+
+                    <p class="card-text">
+                        Price:
+                        <span th:text="${workshop.price}"></span>
+                    </p>
+
+                    <p class="card-text">
+                        Available seats:
+                        <span th:text="${workshop.capacity}"></span>
+                    </p>
+
+                    <p class="card-text">
+                        Number of registrations:
+                        <span th:text="${registrationCounts[workshop.id]}"></span>
+                    </p>
+
+                    <p class="card-text">
+                        Total reserved seats:
+                        <span th:text="${totalReservedSeats[workshop.id]}"></span>
+                    </p>
+
+                    <div class="d-flex gap-2 mt-3">
+
+                        <a th:href="@{/workshops/workshop-form/{id}(id=${workshop.id})}"
+                           class="btn btn-primary btn-sm">
+                            Edit
+                        </a>
+
+                        <a th:href="@{/my-workshops/{id}/participants(id=${workshop.id})}"
+                           class="btn btn-info btn-sm">
+                            Participants
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

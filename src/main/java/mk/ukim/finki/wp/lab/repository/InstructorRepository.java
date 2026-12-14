@@ -7,6 +7,9 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
 @Repository
-public interface InstructorRepository extends JpaRepository<Instructor,Long> {
+public interface InstructorRepository extends JpaRepository<Instructor, Long> {
     Optional<Instructor> findByName(String Name);
+
+    Optional<Instructor> findByUsername(String username);
+
 }

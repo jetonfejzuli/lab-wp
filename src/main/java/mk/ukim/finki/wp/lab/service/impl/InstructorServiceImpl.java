@@ -24,5 +24,9 @@ public class InstructorServiceImpl implements InstructorService {
         return this.instructorRepository.findById(id);
     }
 
+    @Override
+    public Optional<Instructor> findByUsername(String name) {
+        return this.instructorRepository.findByUsername(name);
+    }
 
 }

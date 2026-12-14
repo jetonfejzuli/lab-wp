@@ -18,6 +18,10 @@ public interface WorkshopService {
 
     Workshop update(Long id, String title, String category, Double price, Integer capacity, Long instructorId);
 
+    public boolean canEdit(Long workshopId, String username, boolean isAdmin);
+
+    List<Workshop> findAllByInstructorUsername(String username);
+
     void deleteById(Long id);
 
     void delete(String title);

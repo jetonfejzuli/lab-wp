@@ -1,0 +1,80 @@
+<header th:fragment="header"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+        <div class="container">
+
+            <a class="navbar-brand" th:href="@{/workshops}">Workshops</a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                    aria-controls="navbarMain" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/workshops}">
+                            Workshops
+                        </a>
+                    </li>
+
+                    <li class="nav-item" sec:authorize="hasRole('USER')">
+                        <a class="nav-link" th:href="@{/my-registrations}">
+                            My registrations
+                        </a>
+                    </li>
+
+                    <li class="nav-item" sec:authorize="hasRole('INSTRUCTOR')">
+                        <a class="nav-link" th:href="@{/my-workshops}">
+                            My workshops
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center"
+                     sec:authorize="isAuthenticated()">
+
+                    <span class="navbar-text me-2">
+                        Logged in:
+                        <strong sec:authentication="name"></strong>
+                    </span>
+
+                    <span class="badge text-bg-warning me-2"
+                          sec:authorize="hasRole('ADMIN')">
+                        ADMIN
+                    </span>
+
+                    <span class="badge text-bg-info me-2"
+                          sec:authorize="hasRole('INSTRUCTOR')">
+                        INSTRUCTOR
+                    </span>
+
+                    <span class="badge text-bg-success me-3"
+                          sec:authorize="hasRole('USER')">
+                        USER
+                    </span>
+
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="btn btn-outline-light btn-sm">
+                            Logout
+                        </button>
+                    </form>
+
+                </div>
+
+                <div class="d-flex" sec:authorize="isAnonymous()">
+                    <a class="btn btn-light btn-sm" th:href="@{/login}">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</header>
+```

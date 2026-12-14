@@ -20,7 +20,7 @@ public class RegistrationServiceImpl implements RegistrationService {
 
     @Override
     @Transactional
-    public Registration register(String workshopTitle, String participantName, String participantEmail, int numberOfSeats) {
+    public Registration register(String workshopTitle, String username, String participantName, String participantEmail, int numberOfSeats) {
         if (workshopTitle == null || workshopTitle.isEmpty()
                 || participantName == null || participantName.isEmpty()
                 || participantEmail == null || participantEmail.isEmpty()
@@ -29,6 +29,10 @@ public class RegistrationServiceImpl implements RegistrationService {
         }
         Workshop workshop = workshopRepository.findByTitle(workshopTitle)
                 .orElseThrow(() -> new IllegalArgumentException("Workshop Not Found"));
+
+        if (this.registrationRepository.existsByUsernameAndWorkshop_Id(username, workshop.getId())) {
+            throw new IllegalArgumentException("Already registered for this workshop.");
+        }
 
         if (numberOfSeats > workshop.getCapacity()) {
             throw new IllegalArgumentException("Not enough free seats");
@@ -40,6 +44,7 @@ public class RegistrationServiceImpl implements RegistrationService {
 
         Registration registration = new Registration();
         registration.setWorkshop(workshop);
+        registration.setUsername(username);
         registration.setParticipantName(participantName);
         registration.setParticipantEmail(participantEmail);
         registration.setNumberOfSeats(numberOfSeats);
@@ -51,6 +56,33 @@ public class RegistrationServiceImpl implements RegistrationService {
     @Override
     public List<Registration> listAll() {
         return this.registrationRepository.findAll();
+    }
+
+    @Override
+    public List<Registration> findAllByUsername(String username) {
+        return this.registrationRepository.findAllByUsername(username);
+    }
+
+    @Override
+    public List<Registration> findAllByWorkshopId(Long workshopId) {
+        return this.registrationRepository.findAllByWorkshop_Id(workshopId);
+    }
+
+    @Override
+    @Transactional
+    public void cancel(Long registrationId, String username) {
+        Registration registration = registrationRepository.findById(registrationId)
+                .orElseThrow(() -> new IllegalArgumentException("Registration not found"));
+
+        if (!registration.getUsername().equals(username)) {
+            throw new IllegalArgumentException("You cannot cancel this registration.");
+        }
+
+        Workshop workshop = registration.getWorkshop();
+        workshop.setCapacity(workshop.getCapacity() + registration.getNumberOfSeats());
+
+        workshopRepository.save(workshop);
+        registrationRepository.delete(registration);
     }
 
     @Override
